@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zhiting He: VR Design Portfolio</title>
+<meta name="claude:search" content="Portfolio page of Zhiting He, an XR designer and developer. It presents three VR projects: a spaceship escape room, a dream-garden management sim, and a dark-fantasy boss-fight game. Each project has screenshots, build links, team summary and individual contributions. Also known as a VR design portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--page:#F1F0EC;--ink:#1D2025;--soft:#5A6068;--rule:#D6D4CC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#16181C;--ink:#ECEAE4;--soft:#A3A8B0;--rule:#2E3238}}
+:root[data-theme="dark"]{--page:#16181C;--ink:#ECEAE4;--soft:#A3A8B0;--rule:#2E3238}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+.hero{padding:5rem 0 3rem}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:700;letter-spacing:-.02em;max-width:14ch}
+.hero p{max-width:38rem;color:var(--soft);font-size:1.2rem;margin:1.5rem 0 0}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3rem;border-radius:1.25rem;overflow:hidden}
+.door{display:flex;flex-direction:column;justify-content:space-between;min-height:15rem;padding:1.5rem;text-decoration:none;transition:flex .2s,filter .2s}
+.door:hover{filter:brightness(1.08)}
+.door h2{font-size:1.65rem}
+.door span{font-size:.95rem;opacity:.85}
+.door.w1{background:#0F2A33;color:#E6F1F2}
+.door.w2{background:#F7E9EF;color:#3A2438}
+.door.w3{background:#1C1224;color:#EBDDE6}
+.proj{padding:5rem 0}
+.w1{--bg:#0F2A33;--fg:#E6F1F2;--mut:#9DB8BD;--acc:#F2B544;--ln:rgba(230,241,242,.2);--ph:#173842}
+.w2{--bg:#F7E9EF;--fg:#3A2438;--mut:#7C5E78;--acc:#2F7D5B;--ln:rgba(58,36,56,.2);--ph:#EFD6E1}
+.w3{--bg:#1C1224;--fg:#EBDDE6;--mut:#A58BA0;--acc:#E0554C;--ln:rgba(235,221,230,.2);--ph:#2A1B35}
+.proj{background:var(--bg);color:var(--fg)}
+.proj h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;letter-spacing:-.015em;max-width:18ch}
+.tag{color:var(--mut);margin:.9rem 0 0;font-size:1.1rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.8rem 0 0}
+.btn{display:inline-block;padding:.65rem 1.1rem;border-radius:.6rem;border:1.5px solid var(--fg);text-decoration:none;font-weight:600;font-size:.98rem}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:2.5rem 0}
+.shot{position:relative;aspect-ratio:16/10;margin:0;border-radius:.8rem;overflow:hidden;background:var(--ph);border:1px solid var(--ln)}
+.shot .ph{position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;color:var(--mut);font-size:.92rem}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:100%}
+.cols{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;border-top:1px solid var(--ln);padding-top:2rem}
+.cols h3{font-size:1.4rem;margin-bottom:.8rem}
+.cols p{margin:0 0 1rem;max-width:34rem}
+.cols h4{font:600 1.05rem/1.3 "Instrument Sans",sans-serif;margin:1.4rem 0 .5rem;color:var(--acc)}
+.cols h4:first-of-type{margin-top:0}
+ul{margin:0;padding-left:1.15rem}
+li{margin:.4rem 0;max-width:40rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.chips li{margin:0;padding:.25rem .75rem;border-radius:99px;border:1px solid var(--ln);font-size:.92rem}
+footer{padding:3rem 0 4rem;color:var(--soft)}
+footer p{margin:0;max-width:34rem}
+@media (max-width:48rem){.doors{grid-template-columns:1fr}.door{min-height:9rem}.cols{grid-template-columns:1fr;gap:1.5rem}.hero{padding-top:3rem}.proj{padding:3.5rem 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.door{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Zhiting He designs worlds you can step into.</h1>
+    <p>XR designer and developer working on spatial interaction, simulation systems, tech art and sound. Below are three VR projects, each built with a team of four, and what I made in each one.</p>
+    <nav class="doors" aria-label="Projects">
+      <a class="door w1" href="#mp1"><h2>Multiverse Chaos on a Spaceship</h2><span>VR escape room</span></a>
+      <a class="door w2" href="#mp2"><h2>The Dreamers</h2><span>VR management sim</span></a>
+      <a class="door w3" href="#op"><h2>Lacuna</h2><span>VR spellcasting boss fight</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ MP1 ============ -->
+<section class="proj w1" id="mp1">
+  <div class="wrap">
+    <h2>Multiverse Chaos on a Spaceship</h2>
+    <p class="tag">A VR escape room where four rooms build one Time Machine repair.</p>
+    <div class="btns">
+      <a class="btn main" href="https://mgray06.itch.io/cs-417-mp1c">Play the integrated build</a>
+      <a class="btn" href="https://zt-wake.itch.io/mp1b">My Battery Room build</a>
+      <a class="btn" href="https://zt-wake.itch.io/mp1a-the-room">My Room build</a>
+      <a class="btn" href="https://github.com/RJMilb/CS417_MP1">GitHub</a>
+    </div>
+
+    <div class="shots">
+      <figure class="shot"><div class="ph">Screenshot: the assembly machine with its blue and yellow sockets</div><img src="images/mp1-1.jpg" alt="Battery Room assembly machine with color-matched sockets" onerror="this.remove()"></figure>
+      <figure class="shot"><div class="ph">Screenshot: the handheld mirror redirecting light to the energy fruit</div><img src="images/mp1-2.jpg" alt="Handheld mirror reflecting light onto the energy fruit" onerror="this.remove()"></figure>
+      <figure class="shot"><div class="ph">Screenshot: the Time Machine win sequence</div><img src="images/mp1-3.jpg" alt="Time Machine rising during the win celebration" onerror="this.remove()"></figure>
+      <figure class="shot"><div class="ph">Screenshot: The Room with particles and hologram</div><img src="images/mp1-4.jpg" alt="MP1a room with particle burst and hologram table" onerror="this.remove()"></figure>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>What the team built</h3>
+        <p>A malfunctioning Time Machine has made parallel timelines collide, and the player has to repair it from inside a spaceship. Each of four teammates built one escape room that produces one key item: a wrench, a keycard, a timestamp cartridge, and a battery from my room.</p>
+        <p>In the final room, all four items must be used together before the win sequence triggers. The rooms share one sci-fi asset pack and skybox, use distinct key and lock signifiers, keep mass ratios under 10:1 so collisions feel predictable, and show only one clear signal per active objective.</p>
+      </div>
+      <div>
+        <h3>What I contributed</h3>
+        <h4>Battery Room (MP1b, 42 story points)</h4>
+        <ul>
+          <li>Three-lock assembly machine built on XR Socket Interactors. Two keys match their locks by color, one by shape.</li>
+          <li>Puzzle system: assemble the shell, then use a live-camera hand mirror to redirect light and grow the energy fruit.</li>
+          <li>Eased glows, lid, doors and rising battery, plus icon-only instruction panels, a progress scoreboard, a loss timer, restart, collectibles and 13 red-herring fruits.</li>
+          <li>Win celebration on the Time Machine: light fade-in, lift-off and a cycling spotlight.</li>
+        </ul>
+        <h4>The Room (MP1a, 38 story points)</h4>
+        <ul>
+          <li>Particle bursts and 16 spatialized sound sources triggered by player actions.</li>
+          <li>Outline shader, 13 custom materials and a custom skybox.</li>
+          <li>Euler-integrated orbits and a comet-like gravity orbit.</li>
+          <li>Controller-driven object spawning and shooting, camera teleport and light color cycling.</li>
+        </ul>
+        <ul class="chips" aria-label="Skills">
+          <li>Affordances and signifiers</li><li>Puzzle design</li><li>XR interaction</li><li>Simulation</li><li>Tech art</li><li>Spatial audio</li><li>UI/UX</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MP2 ============ -->
+<section class="proj w2" id="mp2">
+  <div class="wrap">
+    <h2>The Dreamers</h2>
+    <p class="tag">Four connected VR sims, starting from a garden where dreams bloom.</p>
+    <div class="btns">
+      <a class="btn main" href="https://idioticicecube.itch.io/mp-2-the-magic-garden">Play the integrated build</a>
+      <a class="btn" href="https://zt-wake.itch.io/mp2b-zt">My Garden build</a>
+      <a class="btn" href="https://github.com/TheOneAndOlee/MP2---Magic-Garden-Sim">GitHub</a>
+    </div>
+
+    <div class="shots">
+      <figure class="shot"><div class="ph">Screenshot: the garden with flowers, a rain cloud and planting beds</div><img src="images/mp2-1.jpg" alt="Magic garden with blooming flowers and a rain cloud" onerror="this.remove()"></figure>
+      <figure class="shot"><div class="ph">Screenshot: a Rain Machine watering four beds</div><img src="images/mp2-2.jpg" alt="Rain Machine watering the surrounding beds" onerror="this.remove()"></figure>
+      <figure class="shot"><div class="ph">Screenshot: a reveal card or the wrist goal panel</div><img src="images/mp2-3.jpg" alt="Unlock reveal card introducing a new mechanic" onerror="this.remove()"></figure>
+      <figure class="shot"><div class="ph">Screenshot: a gold achievement card and the trophy shelf</div><img src="images/mp2-4.jpg" alt="Achievement card and trophy shelf" onerror="this.remove()"></figure>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>What the team built</h3>
+        <p>The Dreamers is a management sim made of four connected simulations: a Magic Garden, a University, a Research Facility and an Arsenal. Each one starts from something players already know, such as gardening, school, a lab or a weapon store, and adds one new idea at a time.</p>
+        <p>The sims feed each other. Flowers harvested in the garden are spent at the University bookstore, and the School’s graduates decide how many Rain Machines the garden may run. We designed the full learning curve, signifiers, error handling and feedback together.</p>
+      </div>
+      <div>
+        <h3>What I contributed (22 story points)</h3>
+        <h4>The Garden sim</h4>
+        <ul>
+          <li>Sow, water and harvest flowers, build planting beds, and follow drifting rain clouds that water only the ground beneath them.</li>
+          <li>Rain Machines: a rain cloud on a stand that waters four neighboring beds.</li>
+        </ul>
+        <h4>Progression and tutorial design</h4>
+        <ul>
+          <li>Four mastery thresholds, each unlocking new prefabs or affordances.</li>
+          <li>A wrist panel that shows only the current goal, three sandbox feedback moments and three reveal cards that introduce each mechanic through a metaphor.</li>
+          <li>Eight error-tolerant lessons: floating hints that name the problem and how to fix it.</li>
+          <li>Three achievements with gold cards and trophies.</li>
+        </ul>
+        <h4>Connections and teamwork</h4>
+        <ul>
+          <li>Graduates from a teammate’s School unlock Rain Machines in my garden.</li>
+          <li>My pull request was approved by a teammate, and I reviewed and approved four others.</li>
+        </ul>
+        <ul class="chips" aria-label="Skills">
+          <li>Learning curve design</li><li>Interface metaphors</li><li>Feedback design</li><li>Progression systems</li><li>Simulation</li><li>Git workflow</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OP ============ -->
+<section class="proj w3" id="op">
+  <div class="wrap">
+    <h2>Lacuna</h2>
+    <p class="tag">Draw spells in the air and fight a boss in a world of forgotten things.</p>
+    <div class="btns">
+      <a class="btn main" href="https://zt-wake.itch.io/lacuna">Play the integrated build</a>
+      <a class="btn" href="https://zt-wake.itch.io/lacuna-zt">My Environment build</a>
+      <a class="btn" href="https://github.com/kyle-li5/cs417-final">GitHub</a>
+    </div>
+
+    <div class="shots">
+      <figure class="shot"><div class="ph">Screenshot: the arena with fog and the drifting carousel horse</div><img src="images/op-1.jpg" alt="Foggy arena with a giant drifting carousel horse" onerror="this.remove()"></figure>
+      <figure class="shot"><div class="ph">Screenshot: the river of light and the giant eye in the sky</div><img src="images/op-2.jpg" alt="River of light and giant eye above the arena" onerror="this.remove()"></figure>
+      <figure class="shot"><div class="ph">Screenshot: carved pillars and the warped memory paintings</div><img src="images/op-3.jpg" alt="Carved pillars and warping paintings" onerror="this.remove()"></figure>
+      <figure class="shot"><div class="ph">Screenshot: the boss-defeat shockwave or the red low-health vignette</div><img src="images/op-4.jpg" alt="Solar Blast shockwave after the boss is defeated" onerror="this.remove()"></figure>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>What the team built</h3>
+        <p>You fall through a crack in reality into the dark side, a foggy Lovecraftian world where forgotten things and forgotten people go. A strange book teaches you to cast spells by drawing symbols in the air, and you face a boss in a circular arena. Each death turns the damage you dealt into points for upgrades.</p>
+        <p>Four of us each owned one system: spells, the boss, the environment and music (mine), and upgrades. We aimed for focused feedback, tolerant affordances, mysterious signifiers and a varied learning curve, and the finished build matched those targets.</p>
+      </div>
+      <div>
+        <h3>What I contributed (45 story points)</h3>
+        <h4>The world reacts</h4>
+        <ul>
+          <li>Seven ambient changes the player does not cause: distortion stages shift sky, light and music, the boss enrages and the fog turns red, a red vignette appears at low health.</li>
+          <li>Seven direct reactions to the player: a Fireball flashes the fog, a Shockwave scatters falling feathers, a Teleport blows them away from the landing spot.</li>
+        </ul>
+        <h4>Tech art and audio</h4>
+        <ul>
+          <li>Toon shader, UV distortion on memory paintings, a Solar Coaster river of light and a Solar Blast shockwave.</li>
+          <li>Per-stage music with crossfades, three Audio Mixer sliders and HRTF-spatialized pillar whispers.</li>
+        </ul>
+        <h4>Systems and discovery</h4>
+        <ul>
+          <li>Procedural generation, random and intermittent feather spawns, a looped level and a rest-frame skybox that keeps the sky steady during teleports.</li>
+          <li>A giant eye that tracks the player, writing visible only head-on, and a hidden ghost secret.</li>
+          <li>An event-driven manager that teammates’ code calls, plus three code reviews and three revisions from feedback.</li>
+        </ul>
+        <ul class="chips" aria-label="Skills">
+          <li>Tech art</li><li>Audio design</li><li>VR comfort</li><li>Procedural generation</li><li>Event-driven code</li><li>Code review</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>More of my work and contact details are coming soon.</p>
+  </div>
+</footer>
+
+</body>
+</html>
