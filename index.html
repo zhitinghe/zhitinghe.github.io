@@ -3,232 +3,345 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zhiting He: VR Design Portfolio</title>
-<meta name="claude:search" content="Portfolio page of Zhiting He, an XR designer and developer. It presents three VR projects: a spaceship escape room, a dream-garden management sim, and a dark-fantasy boss-fight game. Each project has screenshots, build links, team summary and individual contributions. Also known as a VR design portfolio.">
+<title>Zhiting He: XR Designer</title>
+<meta name="description" content="VR portfolio of Zhiting He, XR designer and developer.">
+<meta name="claude:search" content="Portfolio site of Zhiting He, an XR designer and developer. A soft, vintage-style page with a left sidebar and project cards for three VR projects: Multiverse Chaos on a Spaceship, The Dreamers and Lacuna. Each card opens a detail page with team summary, individual contributions, itch.io and GitHub links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--page:#F1F0EC;--ink:#1D2025;--soft:#5A6068;--rule:#D6D4CC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#16181C;--ink:#ECEAE4;--soft:#A3A8B0;--rule:#2E3238}}
-:root[data-theme="dark"]{--page:#16181C;--ink:#ECEAE4;--soft:#A3A8B0;--rule:#2E3238}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+:root{
+  --page:#F4EFE7; --ink:#2B2622; --soft:#7A7067; --line:#E0D8CB;
+  --pill:#EAE3D7; --pill-line:#D8CEBF; --dark:#2B2622;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;line-height:1.08;margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
-.hero{padding:5rem 0 3rem}
-.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:700;letter-spacing:-.02em;max-width:14ch}
-.hero p{max-width:38rem;color:var(--soft);font-size:1.2rem;margin:1.5rem 0 0}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3rem;border-radius:1.25rem;overflow:hidden}
-.door{display:flex;flex-direction:column;justify-content:space-between;min-height:15rem;padding:1.5rem;text-decoration:none;transition:flex .2s,filter .2s}
-.door:hover{filter:brightness(1.08)}
-.door h2{font-size:1.65rem}
-.door span{font-size:.95rem;opacity:.85}
-.door.w1{background:#0F2A33;color:#E6F1F2}
-.door.w2{background:#F7E9EF;color:#3A2438}
-.door.w3{background:#1C1224;color:#EBDDE6}
-.proj{padding:5rem 0}
-.w1{--bg:#0F2A33;--fg:#E6F1F2;--mut:#9DB8BD;--acc:#F2B544;--ln:rgba(230,241,242,.2);--ph:#173842}
-.w2{--bg:#F7E9EF;--fg:#3A2438;--mut:#7C5E78;--acc:#2F7D5B;--ln:rgba(58,36,56,.2);--ph:#EFD6E1}
-.w3{--bg:#1C1224;--fg:#EBDDE6;--mut:#A58BA0;--acc:#E0554C;--ln:rgba(235,221,230,.2);--ph:#2A1B35}
-.proj{background:var(--bg);color:var(--fg)}
-.proj h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;letter-spacing:-.015em;max-width:18ch}
-.tag{color:var(--mut);margin:.9rem 0 0;font-size:1.1rem}
-.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.8rem 0 0}
-.btn{display:inline-block;padding:.65rem 1.1rem;border-radius:.6rem;border:1.5px solid var(--fg);text-decoration:none;font-weight:600;font-size:.98rem}
-.btn.main{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:2.5rem 0}
-.shot{position:relative;aspect-ratio:16/10;margin:0;border-radius:.8rem;overflow:hidden;background:var(--ph);border:1px solid var(--ln)}
-.shot .ph{position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;color:var(--mut);font-size:.92rem}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:100%}
-.cols{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;border-top:1px solid var(--ln);padding-top:2rem}
-.cols h3{font-size:1.4rem;margin-bottom:.8rem}
-.cols p{margin:0 0 1rem;max-width:34rem}
-.cols h4{font:600 1.05rem/1.3 "Instrument Sans",sans-serif;margin:1.4rem 0 .5rem;color:var(--acc)}
-.cols h4:first-of-type{margin-top:0}
-ul{margin:0;padding-left:1.15rem}
-li{margin:.4rem 0;max-width:40rem}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.5rem 0 0;padding:0;list-style:none}
-.chips li{margin:0;padding:.25rem .75rem;border-radius:99px;border:1px solid var(--ln);font-size:.92rem}
-footer{padding:3rem 0 4rem;color:var(--soft)}
-footer p{margin:0;max-width:34rem}
-@media (max-width:48rem){.doors{grid-template-columns:1fr}.door{min-height:9rem}.cols{grid-template-columns:1fr;gap:1.5rem}.hero{padding-top:3rem}.proj{padding:3.5rem 0}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.door{transition:none}}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+p{margin:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:999px}
+img{max-width:100%;display:block}
+#app:focus{outline:none}
+
+/* layout */
+.shell{display:grid;grid-template-columns:20rem 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:3rem 2.5rem 2.5rem;border-right:1px solid var(--line)}
+.side h1{font-size:3rem}
+.side .role{color:var(--soft);margin-top:.6rem}
+.nav{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;margin-top:5rem}
+.foot{margin-top:auto;display:flex;gap:.6rem;align-items:center}
+main{padding:3rem 3rem 5rem;min-width:0}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.4rem;border-radius:999px;background:var(--pill);border:1px solid var(--pill-line);font-size:1rem;transition:background .15s}
+.pill:hover{background:#E1D8CA}
+.pill[aria-current="page"]{background:var(--dark);border-color:var(--dark);color:var(--page)}
+.round{width:2.9rem;height:2.9rem;padding:0;justify-content:center}
+.pill svg{width:1.05rem;height:1.05rem;flex:none}
+.pill.sm{padding:.4rem .9rem;font-size:.9rem;gap:.4rem}
+.pill.sm svg{width:.9rem;height:.9rem}
+.pill.dark{background:var(--dark);border-color:var(--dark);color:var(--page)}
+.pill.dark:hover{background:#463E38}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:2.2rem 2rem;max-width:72rem}
+.card{display:flex;flex-direction:column}
+.thumb{position:relative;display:block;aspect-ratio:3/2;border-radius:1.2rem;overflow:hidden;background:var(--tint)}
+.thumb img,.hero img,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb img{transition:transform .5s ease}
+.card:hover .thumb img{transform:scale(1.03)}
+.ph{position:absolute;inset:0;display:grid;place-items:center;padding:1.5rem;text-align:center;color:rgba(43,38,34,.55);font-size:.95rem}
+.card h2{font-size:1.6rem;margin-top:1.1rem}
+.card h2 a:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.genre{color:var(--soft);font-size:.95rem;margin-top:.3rem}
+.blurb{margin-top:.9rem;display:grid;gap:.55rem;font-size:.95rem;color:#4A423C}
+.blurb b{font-weight:600;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+
+/* detail */
+.back{color:var(--soft);font-size:.95rem;display:inline-flex;gap:.4rem;margin-bottom:1.5rem}
+.back:hover{color:var(--ink)}
+.hero{position:relative;aspect-ratio:16/8;border-radius:1.4rem;overflow:hidden;background:var(--tint);max-width:72rem}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;max-width:72rem;margin-top:3rem;padding-bottom:3rem;border-bottom:1px solid var(--line)}
+.intro h2{font-size:clamp(2.4rem,4.5vw,3.4rem);max-width:12ch}
+.lede{color:#4A423C;font-size:1.12rem;line-height:1.7;margin-top:1.6rem;max-width:34rem}
+.meta{display:grid;gap:.55rem;color:var(--soft);align-content:start;padding-top:.6rem}
+.meta .links{margin-top:1.4rem}
+.block{display:grid;grid-template-columns:1fr 2fr;gap:3rem;max-width:72rem;padding:2.6rem 0;border-bottom:1px solid var(--line)}
+.block h3{font-size:1.5rem}
+.block p{max-width:38rem;color:#4A423C;line-height:1.75}
+.block p+p{margin-top:1rem}
+.block h4{font-size:1.02rem;font-weight:600;margin:1.6rem 0 .5rem}
+.block h4:first-child{margin-top:0}
+.block ul{margin:0;padding-left:1.1rem;color:#4A423C;max-width:40rem}
+.block li{margin:.35rem 0;line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.6rem}
+.chip{padding:.3rem .8rem;border-radius:999px;border:1px solid var(--pill-line);font-size:.88rem;color:#4A423C}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2rem 1.6rem;max-width:72rem;padding:2.6rem 0;border-bottom:1px solid var(--line)}
+.gal figure{margin:0}
+.gal figure:first-child:nth-last-child(odd){grid-column:1/-1}
+.frame{position:relative;aspect-ratio:16/9;border-radius:1rem;overflow:hidden;background:var(--tint)}
+.gal figure:first-child:nth-last-child(odd) .frame{aspect-ratio:2/1}
+.gal figcaption{margin-top:.7rem;color:var(--soft);font-size:.93rem;line-height:1.55;max-width:34rem}
+.next{display:flex;justify-content:space-between;align-items:center;max-width:72rem;padding-top:2.6rem;color:var(--soft)}
+.next a{color:var(--ink);font-size:1.4rem;letter-spacing:-.02em}
+.next a:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+
+/* about */
+.about{max-width:40rem}
+.about h2{font-size:clamp(2.4rem,4.5vw,3.4rem)}
+.about p{font-size:1.12rem;line-height:1.75;color:#4A423C;margin-top:1.5rem}
+.about h3{font-size:1.3rem;margin-top:3rem}
+
+.view{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media (max-width:60rem){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;padding:1.5rem 1.25rem;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem}
+  .side h1{font-size:2rem}
+  .side .role{margin-top:.2rem}
+  .nav{flex-direction:row;margin-top:0;grid-column:1/-1}
+  .foot{margin-top:0;grid-column:1/-1}
+  main{padding:2rem 1.25rem 4rem}
+  .intro,.block{grid-template-columns:1fr;gap:1.4rem}
+  .hero{aspect-ratio:4/3}
+  .gal{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.view{animation:none}.thumb img{transition:none}}
 </style>
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap">
-    <h1>Zhiting He designs worlds you can step into.</h1>
-    <p>XR designer and developer working on spatial interaction, simulation systems, tech art and sound. Below are three VR projects, each built with a team of four, and what I made in each one.</p>
-    <nav class="doors" aria-label="Projects">
-      <a class="door w1" href="#mp1"><h2>Multiverse Chaos on a Spaceship</h2><span>VR escape room</span></a>
-      <a class="door w2" href="#mp2"><h2>The Dreamers</h2><span>VR management sim</span></a>
-      <a class="door w3" href="#op"><h2>Lacuna</h2><span>VR spellcasting boss fight</span></a>
+<div class="shell">
+  <aside class="side">
+    <div>
+      <h1>Zhiting He</h1>
+      <p class="role">XR Designer &amp; Developer</p>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a class="pill" href="#work" data-nav="work">Work</a>
+      <a class="pill" href="#about" data-nav="about">About</a>
     </nav>
-  </div>
-</header>
-
-<!-- ============ MP1 ============ -->
-<section class="proj w1" id="mp1">
-  <div class="wrap">
-    <h2>Multiverse Chaos on a Spaceship</h2>
-    <p class="tag">A VR escape room where four rooms build one Time Machine repair.</p>
-    <div class="btns">
-      <a class="btn main" href="https://mgray06.itch.io/cs-417-mp1c">Play the integrated build</a>
-      <a class="btn" href="https://zt-wake.itch.io/mp1b">My Battery Room build</a>
-      <a class="btn" href="https://zt-wake.itch.io/mp1a-the-room">My Room build</a>
-      <a class="btn" href="https://github.com/RJMilb/CS417_MP1">GitHub</a>
+    <div class="foot">
+      <a class="pill round" href="https://github.com/zhitinghe" aria-label="GitHub profile" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="pill round" href="https://zt-wake.itch.io" aria-label="itch.io profile" title="itch.io"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13.8" r=".6" fill="currentColor"/></svg></a>
     </div>
+  </aside>
+  <main id="app" tabindex="-1"></main>
+</div>
 
-    <div class="shots">
-      <figure class="shot"><div class="ph">Screenshot: the assembly machine with its blue and yellow sockets</div><img src="images/mp1-1.jpg" alt="Battery Room assembly machine with color-matched sockets" onerror="this.remove()"></figure>
-      <figure class="shot"><div class="ph">Screenshot: the handheld mirror redirecting light to the energy fruit</div><img src="images/mp1-2.jpg" alt="Handheld mirror reflecting light onto the energy fruit" onerror="this.remove()"></figure>
-      <figure class="shot"><div class="ph">Screenshot: the Time Machine win sequence</div><img src="images/mp1-3.jpg" alt="Time Machine rising during the win celebration" onerror="this.remove()"></figure>
-      <figure class="shot"><div class="ph">Screenshot: The Room with particles and hologram</div><img src="images/mp1-4.jpg" alt="MP1a room with particle burst and hologram table" onerror="this.remove()"></figure>
-    </div>
+<script>
+const ICON = {
+  itch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13.8" r=".6" fill="currentColor"/></svg>',
+  gh:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
+};
 
-    <div class="cols">
-      <div>
-        <h3>What the team built</h3>
-        <p>A malfunctioning Time Machine has made parallel timelines collide, and the player has to repair it from inside a spaceship. Each of four teammates built one escape room that produces one key item: a wrench, a keycard, a timestamp cartridge, and a battery from my room.</p>
-        <p>In the final room, all four items must be used together before the win sequence triggers. The rooms share one sci-fi asset pack and skybox, use distinct key and lock signifiers, keep mass ratios under 10:1 so collisions feel predictable, and show only one clear signal per active objective.</p>
+/* ---------- Content: edit text here ---------- */
+const PROJECTS = [
+{
+  id:'spaceship', cover:'mp1-cover.jpg', tint:'#D3DAD5',
+  title:'Multiverse Chaos on a Spaceship',
+  genre:'VR escape room',
+  team:'Four escape rooms on a spaceship, each giving one key item to repair a broken Time Machine.',
+  me:'Built the Battery Room, a color- and shape-matched socket puzzle with a light-bending mirror.',
+  itch:'https://mgray06.itch.io/cs-417-mp1c',
+  github:'https://github.com/RJMilb/CS417_MP1',
+  extra:[['My Battery Room build','https://zt-wake.itch.io/mp1b'],['My Room build','https://zt-wake.itch.io/mp1a-the-room']],
+  meta:['VR escape room','Team of four','My part: Battery Room','80 story points across MP1a and MP1b'],
+  lede:'A malfunctioning Time Machine has made parallel timelines collide. The player repairs it from inside a spaceship by collecting four key items from four strange rooms.',
+  teamText:[
+    'Each of four teammates built one escape room that produces one key item: a wrench, a keycard, a timestamp cartridge and a battery. In the final room, all four items must be used together before the win sequence plays.',
+    'The rooms share one sci-fi asset pack and skybox, use clear key and lock signifiers, keep mass ratios under 10:1 so collisions feel predictable, and show one clear signal per active objective.'
+  ],
+  mine:[
+    ['Battery Room (MP1b, 42 points)',[
+      'A three-lock assembly machine built on XR Socket Interactors. Two keys match their locks by color, one by shape.',
+      'A puzzle chain: assemble the shell, then use a live-camera hand mirror to redirect light and grow the energy fruit.',
+      'Eased glows, doors and a rising battery, icon-only instruction panels, a progress board, a loss timer, restart and 13 red-herring fruits.',
+      'The win celebration on the Time Machine: light fade-in, lift-off and a cycling spotlight.'
+    ]],
+    ['The Room (MP1a, 38 points)',[
+      'Particle bursts and 16 spatialized sound sources triggered by player actions.',
+      'An outline shader, 13 custom materials and a custom skybox.',
+      'Euler-integrated orbits and a comet-like gravity orbit.',
+      'Controller-driven object spawning, shooting and camera teleport.'
+    ]]
+  ],
+  skills:['Affordances and signifiers','Puzzle design','XR interaction','Simulation','Tech art','Spatial audio'],
+  gallery:[
+    ['mp1-mirror.jpg','A live-camera hand mirror shows where the light lands, so the player can grow the energy fruit.'],
+    ['mp1-task1.jpg','The assembly machine: snap each part into its matching socket.'],
+    ['mp1-door.jpg','Numbered icon panels lead the player to the next step without any text.'],
+    ['mp1-win.jpg','The Time Machine celebration once all four key items are in place.']
+  ]
+},
+{
+  id:'dreamers', cover:'mp2-cover.jpg', tint:'#EAD8D6',
+  title:'The Dreamers',
+  genre:'VR management sim',
+  team:'Four connected sims (a garden, a university, a lab and an arsenal) that trade resources with each other.',
+  me:'Designed the Garden sim and its learning curve: mastery thresholds, reveal cards and gentle error hints.',
+  itch:'https://idioticicecube.itch.io/mp-2-the-magic-garden',
+  github:'https://github.com/TheOneAndOlee/MP2---Magic-Garden-Sim',
+  extra:[['My Garden build','https://zt-wake.itch.io/mp2b-zt']],
+  meta:['VR management sim','Team of four','My part: Magic Garden','22 story points'],
+  lede:'In a world where dreams are alive, flowers bloom in color and fade to gray when neglected. A small garden grows into the source that powers a whole dreaming world.',
+  teamText:[
+    'The Dreamers is made of four connected simulations: a Magic Garden, a University, a Research Facility and an Arsenal. Each starts from something players already know, such as gardening, school, a lab or a shop, and adds one new idea at a time.',
+    'The sims feed each other. Flowers from the garden are spent at the University bookstore, and the School’s graduates decide how many Rain Machines the garden may run.'
+  ],
+  mine:[
+    ['The Garden sim',[
+      'Sow, water and harvest flowers, build planting beds, and follow drifting rain clouds that water only the ground beneath them.',
+      'Rain Machines: a rain cloud on a stand that waters four neighboring beds.'
+    ]],
+    ['Learning curve',[
+      'Four mastery thresholds, each unlocking new objects or actions.',
+      'A wrist panel showing only the current goal, plus three reveal cards that introduce each mechanic through a metaphor.',
+      'Eight caught mistakes, each with a floating hint that names the problem and the fix.',
+      'Three achievements with gold cards and trophies.'
+    ]],
+    ['Working together',[
+      'Graduates from a teammate’s School unlock Rain Machines in my garden.',
+      'Reviewed and approved four teammate pull requests.'
+    ]]
+  ],
+  skills:['Learning curve design','Interface metaphors','Feedback design','Progression systems','Git workflow'],
+  gallery:[
+    ['mp2-view.jpg','The dream garden sits on a hill above the sea at sunset.'],
+    ['mp2-flower.jpg','Dream flowers in bloom, with an achievement card unlocked on harvest.'],
+    ['mp2-desk.jpg','A sign names the next action, such as tilting the seed jar to sow.'],
+    ['mp2-moving.jpg','The wrist panel shows only the current goal, here the final garden stage.'],
+    ['mp2-achievement.jpg','Achievement cards mark each milestone the player reaches.']
+  ]
+},
+{
+  id:'lacuna', cover:'op-cover.jpg', tint:'#D8D0DA',
+  title:'Lacuna',
+  genre:'VR spellcasting boss fight',
+  team:'A first-person VR boss fight where you cast spells by drawing symbols in the air.',
+  me:'Built the environment, music and tech art that respond to every spell and boss phase.',
+  itch:'https://zt-wake.itch.io/lacuna',
+  github:'https://github.com/kyle-li5/cs417-final',
+  extra:[['My Environment build','https://zt-wake.itch.io/lacuna-zt']],
+  meta:['VR action, dark fantasy','Team of four','My part: environment and music','45 story points'],
+  lede:'You fall through a crack in reality into its dark side, a foggy world where forgotten things and forgotten people go. A strange book teaches you to draw spells in the air.',
+  teamText:[
+    'Each fight takes place in a circular arena against a boss, and each death turns the damage you dealt into points for upgrades, so you return stronger.',
+    'Four of us each owned one system: spells, the boss, the environment and music (mine), and upgrades. We aimed for focused feedback, tolerant affordances, mysterious signifiers and a varied learning curve, and the final build matched each target.'
+  ],
+  mine:[
+    ['A world that reacts',[
+      'Seven ambient changes: distortion stages shift the sky, light and music, the fog turns red when the boss enrages, and a vignette appears at low health.',
+      'Seven direct reactions: a Fireball flashes the fog, a Shockwave scatters falling feathers, a Teleport blows them away.'
+    ]],
+    ['Tech art and sound',[
+      'A toon shader, wobbling memory paintings, a river of light across the sky and a shockwave when the boss falls.',
+      'Music that crossfades per stage, three volume sliders and whispering pillars in spatial audio.'
+    ]],
+    ['Systems and secrets',[
+      'Procedural generation, falling feathers, a looped level and a steady sky that keeps teleports comfortable.',
+      'A giant eye that follows the player, writing visible only head-on, and a hidden ghost.',
+      'An event-driven manager that teammates’ code calls, three code reviews and three revisions from feedback.'
+    ]]
+  ],
+  skills:['Tech art','Audio design','VR comfort','Procedural generation','Event-driven code'],
+  gallery:[
+    ['op-gianteye.jpg','A giant eye follows the player across the sky while the arena glows red.'],
+    ['op-horse.jpg','A carousel horse drifts past the floating memory paintings.'],
+    ['op-painting.jpg','Memory paintings warp and wobble through a UV distortion shader.'],
+    ['op-invisibletext.jpg','Words on a pillar appear only when the player faces them head-on.'],
+    ['op-river.jpg','The river of light flows through the foggy sky.']
+  ]
+}
+];
+/* ---------- End of content ---------- */
+
+const app = document.getElementById('app');
+const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img = (file,alt) => `<img src="images/${file}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()"><div class="ph" aria-hidden="true">${esc(alt)}</div>`;
+const fixImg = root => root.querySelectorAll('img').forEach(i=>{ i.style.zIndex=1; });
+
+function links(p, size){
+  const c = size ? 'pill sm' : 'pill';
+  return `<a class="${c}" href="${p.itch}" target="_blank" rel="noopener">${ICON.itch}itch.io</a>
+          <a class="${c}" href="${p.github}" target="_blank" rel="noopener">${ICON.gh}GitHub</a>`;
+}
+
+function work(){
+  return `<div class="view"><div class="grid">${PROJECTS.map(p=>`
+    <article class="card">
+      <a class="thumb" href="#${p.id}" style="--tint:${p.tint}" aria-label="Open ${esc(p.title)}">${img(p.cover,p.title+' screenshot')}</a>
+      <h2><a href="#${p.id}">${esc(p.title)}</a></h2>
+      <p class="genre">${esc(p.genre)}</p>
+      <div class="blurb">
+        <p><b>Project.</b> ${esc(p.team)}</p>
+        <p><b>My part.</b> ${esc(p.me)}</p>
       </div>
-      <div>
-        <h3>What I contributed</h3>
-        <h4>Battery Room (MP1b, 42 story points)</h4>
-        <ul>
-          <li>Three-lock assembly machine built on XR Socket Interactors. Two keys match their locks by color, one by shape.</li>
-          <li>Puzzle system: assemble the shell, then use a live-camera hand mirror to redirect light and grow the energy fruit.</li>
-          <li>Eased glows, lid, doors and rising battery, plus icon-only instruction panels, a progress scoreboard, a loss timer, restart, collectibles and 13 red-herring fruits.</li>
-          <li>Win celebration on the Time Machine: light fade-in, lift-off and a cycling spotlight.</li>
-        </ul>
-        <h4>The Room (MP1a, 38 story points)</h4>
-        <ul>
-          <li>Particle bursts and 16 spatialized sound sources triggered by player actions.</li>
-          <li>Outline shader, 13 custom materials and a custom skybox.</li>
-          <li>Euler-integrated orbits and a comet-like gravity orbit.</li>
-          <li>Controller-driven object spawning and shooting, camera teleport and light color cycling.</li>
-        </ul>
-        <ul class="chips" aria-label="Skills">
-          <li>Affordances and signifiers</li><li>Puzzle design</li><li>XR interaction</li><li>Simulation</li><li>Tech art</li><li>Spatial audio</li><li>UI/UX</li>
-        </ul>
+      <div class="links">${links(p,true)}</div>
+    </article>`).join('')}</div></div>`;
+}
+
+function detail(p){
+  const i = PROJECTS.indexOf(p), nx = PROJECTS[(i+1)%PROJECTS.length];
+  return `<div class="view">
+    <a class="back" href="#work">← All work</a>
+    <div class="hero" style="--tint:${p.tint}">${img(p.cover,p.title+' screenshot')}</div>
+    <section class="intro">
+      <div><h2>${esc(p.title)}</h2><p class="lede">${esc(p.lede)}</p></div>
+      <div class="meta">
+        ${p.meta.map(m=>`<span>${esc(m)}</span>`).join('')}
+        <div class="links">
+          <a class="pill dark" href="${p.itch}" target="_blank" rel="noopener">${ICON.itch}Play on itch.io</a>
+          <a class="pill" href="${p.github}" target="_blank" rel="noopener">${ICON.gh}GitHub</a>
+        </div>
+        <div class="links" style="margin-top:.2rem">${p.extra.map(([t,u])=>`<a class="pill sm" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MP2 ============ -->
-<section class="proj w2" id="mp2">
-  <div class="wrap">
-    <h2>The Dreamers</h2>
-    <p class="tag">Four connected VR sims, starting from a garden where dreams bloom.</p>
-    <div class="btns">
-      <a class="btn main" href="https://idioticicecube.itch.io/mp-2-the-magic-garden">Play the integrated build</a>
-      <a class="btn" href="https://zt-wake.itch.io/mp2b-zt">My Garden build</a>
-      <a class="btn" href="https://github.com/TheOneAndOlee/MP2---Magic-Garden-Sim">GitHub</a>
-    </div>
-
-    <div class="shots">
-      <figure class="shot"><div class="ph">Screenshot: the garden with flowers, a rain cloud and planting beds</div><img src="images/mp2-1.jpg" alt="Magic garden with blooming flowers and a rain cloud" onerror="this.remove()"></figure>
-      <figure class="shot"><div class="ph">Screenshot: a Rain Machine watering four beds</div><img src="images/mp2-2.jpg" alt="Rain Machine watering the surrounding beds" onerror="this.remove()"></figure>
-      <figure class="shot"><div class="ph">Screenshot: a reveal card or the wrist goal panel</div><img src="images/mp2-3.jpg" alt="Unlock reveal card introducing a new mechanic" onerror="this.remove()"></figure>
-      <figure class="shot"><div class="ph">Screenshot: a gold achievement card and the trophy shelf</div><img src="images/mp2-4.jpg" alt="Achievement card and trophy shelf" onerror="this.remove()"></figure>
-    </div>
-
-    <div class="cols">
+    </section>
+    <section class="block">
+      <h3>What the team built</h3>
+      <div>${p.teamText.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+    </section>
+    <section class="block">
+      <h3>What I made</h3>
       <div>
-        <h3>What the team built</h3>
-        <p>The Dreamers is a management sim made of four connected simulations: a Magic Garden, a University, a Research Facility and an Arsenal. Each one starts from something players already know, such as gardening, school, a lab or a weapon store, and adds one new idea at a time.</p>
-        <p>The sims feed each other. Flowers harvested in the garden are spent at the University bookstore, and the School’s graduates decide how many Rain Machines the garden may run. We designed the full learning curve, signifiers, error handling and feedback together.</p>
+        ${p.mine.map(([h,items])=>`<h4>${esc(h)}</h4><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
+        <div class="chips">${p.skills.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>
       </div>
-      <div>
-        <h3>What I contributed (22 story points)</h3>
-        <h4>The Garden sim</h4>
-        <ul>
-          <li>Sow, water and harvest flowers, build planting beds, and follow drifting rain clouds that water only the ground beneath them.</li>
-          <li>Rain Machines: a rain cloud on a stand that waters four neighboring beds.</li>
-        </ul>
-        <h4>Progression and tutorial design</h4>
-        <ul>
-          <li>Four mastery thresholds, each unlocking new prefabs or affordances.</li>
-          <li>A wrist panel that shows only the current goal, three sandbox feedback moments and three reveal cards that introduce each mechanic through a metaphor.</li>
-          <li>Eight error-tolerant lessons: floating hints that name the problem and how to fix it.</li>
-          <li>Three achievements with gold cards and trophies.</li>
-        </ul>
-        <h4>Connections and teamwork</h4>
-        <ul>
-          <li>Graduates from a teammate’s School unlock Rain Machines in my garden.</li>
-          <li>My pull request was approved by a teammate, and I reviewed and approved four others.</li>
-        </ul>
-        <ul class="chips" aria-label="Skills">
-          <li>Learning curve design</li><li>Interface metaphors</li><li>Feedback design</li><li>Progression systems</li><li>Simulation</li><li>Git workflow</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
+    <div class="gal">${p.gallery.map(([f,c])=>`<figure><div class="frame" style="--tint:${p.tint}">${img(f,c)}</div><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+    <div class="next"><span>Next project</span><a href="#${nx.id}">${esc(nx.title)}</a></div>
+  </div>`;
+}
 
-<!-- ============ OP ============ -->
-<section class="proj w3" id="op">
-  <div class="wrap">
-    <h2>Lacuna</h2>
-    <p class="tag">Draw spells in the air and fight a boss in a world of forgotten things.</p>
-    <div class="btns">
-      <a class="btn main" href="https://zt-wake.itch.io/lacuna">Play the integrated build</a>
-      <a class="btn" href="https://zt-wake.itch.io/lacuna-zt">My Environment build</a>
-      <a class="btn" href="https://github.com/kyle-li5/cs417-final">GitHub</a>
-    </div>
+function about(){
+  return `<div class="view about">
+    <h2>About</h2>
+    <p>I’m Zhiting He, an XR designer and developer. I like building worlds that answer back: places where light, sound and small details respond to what the player does.</p>
+    <p>Across three team projects I designed the world settings, then built puzzle systems, a management sim and a reactive environment for a boss fight. My work sits between design and code: spatial interaction, learning curves, shaders, particles and spatial audio.</p>
+    <h3>Tools and skills</h3>
+    <div class="chips">${['Unity','C#','XR Interaction Toolkit','Shader Graph','Particle systems','Spatial audio','Git and GitHub','Interaction design','Tutorial design'].map(s=>`<span class="chip">${s}</span>`).join('')}</div>
+  </div>`;
+}
 
-    <div class="shots">
-      <figure class="shot"><div class="ph">Screenshot: the arena with fog and the drifting carousel horse</div><img src="images/op-1.jpg" alt="Foggy arena with a giant drifting carousel horse" onerror="this.remove()"></figure>
-      <figure class="shot"><div class="ph">Screenshot: the river of light and the giant eye in the sky</div><img src="images/op-2.jpg" alt="River of light and giant eye above the arena" onerror="this.remove()"></figure>
-      <figure class="shot"><div class="ph">Screenshot: carved pillars and the warped memory paintings</div><img src="images/op-3.jpg" alt="Carved pillars and warping paintings" onerror="this.remove()"></figure>
-      <figure class="shot"><div class="ph">Screenshot: the boss-defeat shockwave or the red low-health vignette</div><img src="images/op-4.jpg" alt="Solar Blast shockwave after the boss is defeated" onerror="this.remove()"></figure>
-    </div>
-
-    <div class="cols">
-      <div>
-        <h3>What the team built</h3>
-        <p>You fall through a crack in reality into the dark side, a foggy Lovecraftian world where forgotten things and forgotten people go. A strange book teaches you to cast spells by drawing symbols in the air, and you face a boss in a circular arena. Each death turns the damage you dealt into points for upgrades.</p>
-        <p>Four of us each owned one system: spells, the boss, the environment and music (mine), and upgrades. We aimed for focused feedback, tolerant affordances, mysterious signifiers and a varied learning curve, and the finished build matched those targets.</p>
-      </div>
-      <div>
-        <h3>What I contributed (45 story points)</h3>
-        <h4>The world reacts</h4>
-        <ul>
-          <li>Seven ambient changes the player does not cause: distortion stages shift sky, light and music, the boss enrages and the fog turns red, a red vignette appears at low health.</li>
-          <li>Seven direct reactions to the player: a Fireball flashes the fog, a Shockwave scatters falling feathers, a Teleport blows them away from the landing spot.</li>
-        </ul>
-        <h4>Tech art and audio</h4>
-        <ul>
-          <li>Toon shader, UV distortion on memory paintings, a Solar Coaster river of light and a Solar Blast shockwave.</li>
-          <li>Per-stage music with crossfades, three Audio Mixer sliders and HRTF-spatialized pillar whispers.</li>
-        </ul>
-        <h4>Systems and discovery</h4>
-        <ul>
-          <li>Procedural generation, random and intermittent feather spawns, a looped level and a rest-frame skybox that keeps the sky steady during teleports.</li>
-          <li>A giant eye that tracks the player, writing visible only head-on, and a hidden ghost secret.</li>
-          <li>An event-driven manager that teammates’ code calls, plus three code reviews and three revisions from feedback.</li>
-        </ul>
-        <ul class="chips" aria-label="Skills">
-          <li>Tech art</li><li>Audio design</li><li>VR comfort</li><li>Procedural generation</li><li>Event-driven code</li><li>Code review</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p>More of my work and contact details are coming soon.</p>
-  </div>
-</footer>
-
+function route(){
+  const h = location.hash.slice(1) || 'work';
+  const p = PROJECTS.find(x=>x.id===h);
+  app.innerHTML = p ? detail(p) : h==='about' ? about() : work();
+  fixImg(app);
+  document.querySelectorAll('[data-nav]').forEach(a=>{
+    const on = a.dataset.nav==='about' ? h==='about' : h!=='about';
+    on ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current');
+  });
+  document.title = p ? p.title+' | Zhiting He' : h==='about' ? 'About | Zhiting He' : 'Zhiting He: XR Designer';
+  window.scrollTo(0,0);
+  if (p || h==='about') app.focus({preventScroll:true});
+}
+addEventListener('hashchange', route);
+route();
+</script>
 </body>
 </html>
